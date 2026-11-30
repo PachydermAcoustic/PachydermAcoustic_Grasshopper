@@ -94,7 +94,7 @@ namespace PachydermGH
             //Get bounding box from interface...
             Box BB;
             access.GetItem<Box>(5, out BB);
-            Pachyderm_Acoustic.Numeric.TimeDomain.Signal_Driver_Compact Sig = new Pachyderm_Acoustic.Numeric.TimeDomain.Signal_Driver_Compact(Pachyderm_Acoustic.Numeric.TimeDomain.Signal_Driver_Compact.Signal_Type.Sine_Pulse, freq, 1, Src.AllItems.ToArray());
+            Pachyderm_Acoustic.Numeric.TimeDomain.Signal_Driver_Compact Sig = new Pachyderm_Acoustic.Numeric.TimeDomain.Signal_Driver_Compact(Pachyderm_Acoustic.Numeric.TimeDomain.Signal_Driver_Compact.Signal_Type.Sine_Pulse, freq, 1, Src.AllItems.ToArray(), calibrateFreefieldPower: true);
 
             var signals = new List<Audio_Signal>();
             for (int i = 0; i < Rec.ItemCount; i++)

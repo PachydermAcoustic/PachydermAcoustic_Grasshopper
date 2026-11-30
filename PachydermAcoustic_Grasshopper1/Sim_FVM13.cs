@@ -102,7 +102,7 @@ namespace PachydermGH
             Grasshopper.Kernel.Types.GH_Box BB = new Grasshopper.Kernel.Types.GH_Box();
             DA.GetData<Grasshopper.Kernel.Types.GH_Box>(5, ref BB);
 
-            Signal_Driver_Compact Sig = new Signal_Driver_Compact(Signal_Driver_Compact.Signal_Type.Sine_Pulse, freq, 1, Src.ToArray());
+            Signal_Driver_Compact Sig = new Signal_Driver_Compact(Signal_Driver_Compact.Signal_Type.Sine_Pulse, freq, 1, Src.ToArray(), calibrateFreefieldPower: true);
 
             for (int i = 0; i < Rec.Count; i++)
             {
