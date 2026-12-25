@@ -18,12 +18,15 @@
 
 using System;
 using System.Drawing;
+using Pachyderm_Acoustic.Audio;
 using Grasshopper.Kernel;
 
 namespace PachydermGH
 {
     public class Play_Signal : GH_Component
     {
+        private readonly AudioPlayer player = new();
+
         /// <summary>
         /// Initializes a new instance of the MyComponent1 class.
         /// </summary>
@@ -39,7 +42,8 @@ namespace PachydermGH
         /// </summary>
         protected override void RegisterInputParams(GH_Component.GH_InputParamManager pManager)
         {
-            pManager.AddTextParameter("Signal Path", "SP", "The path to the signal.", GH_ParamAccess.item);
+            pManager.AddTextParameter("Signal Path", "SP", "Path to a WAV file.", GH_ParamAccess.item);
+            pManager.AddBooleanParameter("Play", "Play", "Play on solve. Set to false to stop.", GH_ParamAccess.item, true);
         }
 
         /// <summary>
@@ -55,11 +59,27 @@ namespace PachydermGH
         /// <param name="DA">The DA object is used to retrieve from inputs and store in outputs.</param>
         protected override void SolveInstance(IGH_DataAccess DA)
         {
-            string Signal = "";
-            DA.GetData<string>(0, ref Signal);
+            bool play = true;
+            string path = null;
+            if (!DA.GetData(1, ref play) || !play || !DA.GetData(0, ref path))
+            {
+                player.Stop();
+                return;
+            }
+            try
+            {
+                player.Play(path);
+            }
+            catch (Exception error)
+            {
+                AddRuntimeMessage(GH_RuntimeMessageLevel.Error, error.Message);
+            }
+        }
 
-            System.Media.SoundPlayer Player = new System.Media.SoundPlayer(Signal);
-            Player.Play();
+        public override void RemovedFromDocument(GH_Document document)
+        {
+            player.Stop();
+            base.RemovedFromDocument(document);
         }
 
         /// <summary>

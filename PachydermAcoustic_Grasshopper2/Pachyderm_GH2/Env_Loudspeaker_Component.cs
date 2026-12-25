@@ -68,7 +68,7 @@ namespace PachydermGH
         {
             panel.AddCheck("Select or replace CLF loudspeaker", false, choose => {
                 if (!choose) return;
-                var contents=CLF_Read.SecureAccess.ReadAny(Rhino.UI.RhinoEtoApp.MainWindow);
+                var contents=CLF_Read.SecureAccess.ReadAny(Grasshopper2.UI.Editor.ThisOrRhino);
                 if(contents==null || contents.Length<13) return;
                 CLF_Contents=contents; Expire(); Document?.Solution.Start();
             });

@@ -47,7 +47,6 @@
 //            System.Reflection.Assembly.LoadFile(PachPath + "Hare.dll");
 //            System.Reflection.Assembly.LoadFile(PachPath + "CLF_Read.dll");
 //            System.Reflection.Assembly.LoadFile(PachPath + "MathNet.Numerics.dll");
-//            System.Reflection.Assembly.LoadFile(PachPath + "NAudio.dll");
 //            System.Reflection.Assembly.LoadFile(PachPath + "Pachyderm_Acoustic.dll");
 //            System.Reflection.Assembly.LoadFile(PachPath + "Pachyderm_Acoustic.rhp");
 //            return GH_LoadingInstruction.Proceed;
@@ -96,8 +95,6 @@
 //                    return System.Reflection.Assembly.LoadFile(PachPath + "CLF_Read.dll");
 //                case "MathNet.Numerics":
 //                    return System.Reflection.Assembly.LoadFile(PachPath + "MathNet.Numerics.dll");
-//                case "NAudio":
-//                    return System.Reflection.Assembly.LoadFile(PachPath + "NAudio.dll");
 //                case "Pachyderm_Acoustic":
 //                    return System.Reflection.Assembly.LoadFile(PachPath + "Pachyderm_Acoustic.rhp");
 //            }

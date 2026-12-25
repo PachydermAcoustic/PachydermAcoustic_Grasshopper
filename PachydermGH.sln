@@ -5,7 +5,7 @@ VisualStudioVersion = 17.14.37628.2 d17.14
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PachydermGH", "PachydermAcoustic_Grasshopper1\PachydermGH.csproj", "{E2390CB4-5710-E161-7888-CAF62202FAFC}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PachydermGH2", "PachydermAcoustic_Grasshopper2\Pachyderm_GH2_Repaired\PachydermGH2.csproj", "{AF176EEF-A3D1-1D2D-618F-5633E087AA10}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PachydermGH2", "PachydermAcoustic_Grasshopper2\Pachyderm_GH2\PachydermGH2.csproj", "{AF176EEF-A3D1-1D2D-618F-5633E087AA10}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

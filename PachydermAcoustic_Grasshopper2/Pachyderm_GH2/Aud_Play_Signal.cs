@@ -22,7 +22,7 @@ using Grasshopper2.Parameters;
 using Grasshopper2.UI;
 using Grasshopper2.UI.Icon;
 using GrasshopperIO;
-using Pachyderm_Acoustic;
+using Pachyderm_Acoustic.Audio;
 using Pachyderm_Acoustic.Environment;
 using Rhino.Geometry;
 using Grasshopper2.Data;
@@ -33,6 +33,8 @@ namespace PachydermGH
     [IoId("6724C31B-F5A0-4AC8-845C-23F4BEBE802F")]
     public class Play_Signal : Component
     {
+        private readonly AudioPlayer player = new();
+
         /// <summary>
         /// Initializes a new instance of the MyComponent1 class.
         /// </summary>
@@ -41,18 +43,27 @@ namespace PachydermGH
                 "Plays an audio signal out loud.",
                 "Acoustics", "Audio"))
         {
-            Threading = Grasshopper2.Components.ThreadingState.SingleThreaded;
+            InitializePlayback();
         }
 
-        public Play_Signal(IReader reader) : base(reader) { Threading = Grasshopper2.Components.ThreadingState.SingleThreaded; }
+        public Play_Signal(IReader reader) : base(reader)
+        {
+            InitializePlayback();
+        }
+
+        private void InitializePlayback()
+        {
+            Threading = Grasshopper2.Components.ThreadingState.SingleThreaded;
+            DocumentChanged += (_, _) => player.Stop();
+        }
 
         /// <summary>
         /// Registers all the input parameters for this component.
         /// </summary>
         protected override void AddInputs(InputAdder inputs)
         {
-            inputs.AddText("Signal Path", "SP", "The path to the signal.", Access.Item);
-            inputs.AddBoolean("Play", "Play", "Enable play for this solution.", Access.Item).Set(false);
+            inputs.AddText("Signal Path", "SP", "Path to a WAV file.", Access.Item);
+            inputs.AddBoolean("Play", "Play", "Play on solve. Set to false to stop.", Access.Item).Set(false);
         }
 
         /// <summary>
@@ -68,11 +79,14 @@ namespace PachydermGH
         /// <param name="DA">The DA object is used to retrieve from inputs and store in outputs.</param>
         protected override void Process(IDataAccess access)
         {
-            if(!access.GetItem<bool>(1,out var enabled) || !enabled) return;
-            if (!access.GetItem<string>(0, out var path)) return;
-            if (!OperatingSystem.IsWindows()) throw new PlatformNotSupportedException("Playback requires Windows.");
-            using (var player = new System.Media.SoundPlayer(path)) { player.Load(); player.PlaySync(); }
+            if (!access.GetItem<bool>(1, out var enabled) || !enabled || !access.GetItem<string>(0, out var path))
+            {
+                player.Stop();
+                return;
+            }
+            player.Play(path);
         }
+
         protected override IIcon IconInternal
         {
             get

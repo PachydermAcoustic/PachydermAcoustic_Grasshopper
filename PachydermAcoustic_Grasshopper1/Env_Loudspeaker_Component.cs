@@ -108,7 +108,11 @@ namespace PachydermGH
 
                 if (S == null)
                 {
-                    CLF_Contents = CLF_Read.SecureAccess.ReadAny(Rhino.UI.RhinoEtoApp.MainWindow);
+                    // Unsaved definitions can be unassociated. Resolve the host once at invocation.
+                    var document = OnPingDocument()?.RhinoDocument ?? Rhino.RhinoDoc.ActiveDoc;
+                    if (document == null || document.IsHeadless) return;
+                    CLF_Contents = CLF_Read.SecureAccess.ReadAny(Rhino.UI.RhinoEtoApp.MainWindowForDocument(document));
+                    if (CLF_Contents == null || CLF_Contents.Length < 13) return;
                     this.Description = CLF_Contents[0];
                     Sensitivity = CLF_Contents[2];
                     Max = CLF_Contents[3];

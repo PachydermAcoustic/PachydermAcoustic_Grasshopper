@@ -1,10 +1,6 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="../../../PachydermAcoustic_Universal/Rhino.props" />
  <PropertyGroup><TargetFramework>net7.0</TargetFramework><EnableDynamicLoading>true</EnableDynamicLoading><TargetExt>.rhp</TargetExt><Version>1.0.1</Version><Title>Pachyderm Acoustic Simulation</Title><Company>Open Research in Acoustical Science and Education, Inc.</Company><Description>Repaired GH2 component library</Description><RootNamespace>PachydermGH2</RootNamespace><EnableDefaultEmbeddedResourceItems>false</EnableDefaultEmbeddedResourceItems><NuGetAudit>false</NuGetAudit><CheckEolTargetFramework>false</CheckEolTargetFramework></PropertyGroup>
- <PropertyGroup>
-  <RhinoSystemDirectory Condition="'$(RhinoSystemDirectory)' == ''">C:/Program Files/Rhino 8/System</RhinoSystemDirectory>
-  <EtoAssemblyPath Condition="'$(EtoAssemblyPath)' == ''">$(RhinoSystemDirectory)/Eto.dll</EtoAssemblyPath>
-  <PlatformTarget>x64</PlatformTarget>
- </PropertyGroup>
  <ItemGroup><Compile Remove="tests/**/*.cs" /></ItemGroup>
  <ItemGroup>
   <EmbeddedResource Include="../../Resources/*.png;../../Resources/*.bmp">
@@ -16,16 +12,12 @@
  </ItemGroup>
  <ItemGroup>
    <ProjectReference Include="..\..\..\PachydermAcoustic_Rhinoceros\Pachyderm_Acoustic.csproj" />
-   <ProjectReference Include="..\..\..\PachydermAcoustic_Core\Pachyderm_Acoustic_Universal\Pachyderm_Acoustic_Universal\Pachyderm_Acoustic_Universal.csproj" />
+   <ProjectReference Include="..\..\..\PachydermAcoustic_Universal\Pachyderm_Acoustic_Universal\Pachyderm_Acoustic_Universal.csproj" />
  </ItemGroup>
- <ItemGroup>
-<Reference Include="Grasshopper2"><HintPath>lib/Grasshopper2.dll</HintPath><Private>false</Private></Reference>
-<Reference Include="GrasshopperIO"><HintPath>lib/GrasshopperIO.dll</HintPath><Private>false</Private></Reference>
-<Reference Include="$(RhinoSystemDirectory)/RhinoCommon.dll"><Private>false</Private></Reference>
-<Reference Include="$(RhinoSystemDirectory)/Rhino.UI.dll"><Private>false</Private></Reference>
-<Reference Include="$(EtoAssemblyPath)"><Private>false</Private></Reference>
-<Reference Include="MathNet.Numerics"><HintPath>lib/MathNet.Numerics.dll</HintPath><Private>false</Private></Reference>
-<Reference Include="System.Drawing.Common"><HintPath>lib/System.Drawing.Common.dll</HintPath><Private>false</Private></Reference>
-<Reference Include="System.Windows.Extensions"><HintPath>lib/System.Windows.Extensions.dll</HintPath><Private>false</Private></Reference>
-</ItemGroup>
+  <Import Project="../../Grasshopper2.props" />
+  <ItemGroup>
+    <Reference Include="Rhino.UI" HintPath="$(RhinoSystemDirectory)/Rhino.UI.dll" Private="false" />
+    <PackageReference Include="System.Drawing.Common" Version="7.0.0" ExcludeAssets="runtime" />
+  </ItemGroup>
+  <Import Project="../../../PachydermAcoustic_Rhinoceros/ClfReader.props" />
 </Project>

@@ -96,7 +96,7 @@ namespace PachydermGH
                     document.Undo.Do(new Grasshopper2.Undo.VerbNoun("Add", "material Value List"), actions);
                     attachValueList = false;
                 }
-                catch (Exception error) { Eto.Forms.MessageBox.Show(Rhino.UI.RhinoEtoApp.MainWindow, "Could not attach the material Value List: " + error.Message, "Pachyderm"); }
+                catch (Exception error) { Eto.Forms.MessageBox.Show(Grasshopper2.UI.Editor.ThisOrRhino, "Could not attach the material Value List: " + error.Message, "Pachyderm"); }
             });
         }
         protected override void AddInputs(InputAdder pManager)

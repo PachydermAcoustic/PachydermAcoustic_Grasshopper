@@ -1,4 +1,5 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="../../PachydermAcoustic_Universal/Rhino.props" />
   <PropertyGroup>
     <TargetFramework>net7.0</TargetFramework>
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
@@ -7,10 +8,8 @@
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
     <GenerateResourceUsePreserializedResources>true</GenerateResourceUsePreserializedResources>
     <UseWindowsForms>false</UseWindowsForms>
-    <ImportWindowsDesktopTargets>true</ImportWindowsDesktopTargets>
     <TargetExt>.gha</TargetExt>
-    <RhinoSystemDirectory Condition="'$(RhinoSystemDirectory)' == ''">$(ProgramW6432)\Rhino 8\System</RhinoSystemDirectory>
-    <GrasshopperDirectory Condition="'$(GrasshopperDirectory)' == ''">$(ProgramW6432)\Rhino 8\Plug-ins\Grasshopper</GrasshopperDirectory>
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <DebugSymbols>true</DebugSymbols>
@@ -43,7 +42,7 @@
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="Eto">
-      <HintPath>$(RhinoSystemDirectory)\Eto.dll</HintPath>
+      <HintPath>$(EtoAssemblyPath)</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="GH_IO">
@@ -64,11 +63,8 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\CLF_Read_v2.n7\CLF_Read\CLF_Read.csproj">
-      <Private>True</Private>
-    </ProjectReference>
     <ProjectReference Include="..\..\Hare\Hare.csproj" />
-    <ProjectReference Include="..\..\PachydermAcoustic_Core\Pachyderm_Acoustic_Universal\Pachyderm_Acoustic_Universal\Pachyderm_Acoustic_Universal.csproj" />
+    <ProjectReference Include="..\..\PachydermAcoustic_Universal\Pachyderm_Acoustic_Universal\Pachyderm_Acoustic_Universal.csproj" />
     <ProjectReference Include="..\..\PachydermAcoustic_Rhinoceros\Pachyderm_Acoustic.csproj" />
   </ItemGroup>
   <ItemGroup>
@@ -83,7 +79,6 @@
     <Reference Include="System.Windows.Forms" HintPath="$(PkgMicrosoft_WindowsDesktop_App_Ref)\ref\net7.0\System.Windows.Forms.dll" Private="false" />
     <PackageReference Include="System.Drawing.Common" Version="7.0.0" ExcludeAssets="runtime" />
     <PackageReference Include="System.Resources.Extensions" Version="7.0.0" />
-    <PackageReference Include="System.Windows.Extensions" Version="7.0.0" ExcludeAssets="runtime" />
   </ItemGroup>
   <!--<PropertyGroup>
     <PostBuildEvent>Copy /y "$(TargetPath)" "$(TargetDir)$(ProjectName).gha"
@@ -112,8 +107,8 @@ Copy /y "$(TargetDir)$(ProjectName).gha" "%25appdata%25\Grasshopper\6\Libraries\
   <PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Release|net7.0|AnyCPU'">
     <DebugType>embedded</DebugType>
   </PropertyGroup>
-  <Target Name="PostBuild" AfterTargets="PostBuildEvent" Condition="'$(SkipPluginDeployment)' != 'true'">
-    <Exec Command="Copy /y &quot;$(TargetDir)$(ProjectName).gha&quot; &quot;%25appdata%25\Grasshopper\Libraries\$(ProjectName).gha&quot;" />
+  <Target Name="PostBuild" AfterTargets="PostBuildEvent" Condition="$([MSBuild]::IsOSPlatform('Windows')) and '$(SkipPluginDeployment)' != 'true'">
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(APPDATA)/Grasshopper/Libraries" />
   </Target>
   <ItemGroup>
     <EmbeddedResource Include="..\Properties\Resources.resx">
@@ -125,4 +120,5 @@ Copy /y "$(TargetDir)$(ProjectName).gha" "%25appdata%25\Grasshopper\6\Libraries\
       <Link>Properties\Resources.Designer.cs</Link>
     </Compile>
   </ItemGroup>
+  <Import Project="../../PachydermAcoustic_Rhinoceros/ClfReader.props" />
 </Project>

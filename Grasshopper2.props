@@ -1,0 +1,20 @@
+<Project>
+  <PropertyGroup>
+    <Gh2SdkVersion>2.0.9225-wip.14825</Gh2SdkVersion>
+    <Gh2SdkDirectory Condition="'$(Gh2SdkDirectory)' == ''">$(MSBuildThisFileDirectory)PachydermAcoustic_Grasshopper2/Pachyderm_GH2/lib</Gh2SdkDirectory>
+  </PropertyGroup>
+  <!-- Use only the SDK reference assemblies. Rhino supplies its own signed Eto and RhinoCommon. -->
+  <ItemGroup Condition="!Exists('$(Gh2SdkDirectory)/Grasshopper2.dll')">
+    <PackageDownload Include="Grasshopper2" Version="[$(Gh2SdkVersion)]" />
+  </ItemGroup>
+  <PropertyGroup Condition="!Exists('$(Gh2SdkDirectory)/Grasshopper2.dll')">
+    <Gh2SdkDirectory>$(NuGetPackageRoot)/grasshopper2/$(Gh2SdkVersion)/ref/net7.0</Gh2SdkDirectory>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Grasshopper2" HintPath="$(Gh2SdkDirectory)/Grasshopper2.dll" Private="false" />
+    <Reference Include="GrasshopperIO" HintPath="$(Gh2SdkDirectory)/GrasshopperIO.dll" Private="false" />
+    <Reference Include="RhinoCommon" HintPath="$(RhinoSystemDirectory)/RhinoCommon.dll" Private="false" />
+    <Reference Include="Eto" HintPath="$(EtoAssemblyPath)" Private="false" />
+    <PackageReference Include="MathNet.Numerics" Version="5.0.0" />
+  </ItemGroup>
+</Project>

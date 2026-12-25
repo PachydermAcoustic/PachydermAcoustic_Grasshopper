@@ -86,7 +86,7 @@ namespace PachydermGH
                         }
                     }
                 }
-                catch (Exception error) { Eto.Forms.MessageBox.Show(Rhino.UI.RhinoEtoApp.MainWindow, "Could not attach the ECC TMM: " + error.Message, "Pachyderm"); }
+                catch (Exception error) { Eto.Forms.MessageBox.Show(Grasshopper2.UI.Editor.ThisOrRhino, "Could not attach the ECC TMM: " + error.Message, "Pachyderm"); }
                 try
                 {
                     if (Parameters.Input(0).Inputs.Count != 0) { attachComponents = false; return; }
@@ -113,7 +113,7 @@ namespace PachydermGH
                     document.Undo.Do(new Grasshopper2.Undo.VerbNoun("Add", "material Value List"), actions);
                     attachComponents = false;
                 }
-                catch (Exception error) { Eto.Forms.MessageBox.Show(Rhino.UI.RhinoEtoApp.MainWindow, "Could not attach the ECC workflow: " + error.Message, "Pachyderm"); }
+                catch (Exception error) { Eto.Forms.MessageBox.Show(Grasshopper2.UI.Editor.ThisOrRhino, "Could not attach the ECC workflow: " + error.Message, "Pachyderm"); }
             });
         }
         protected override void AddInputs(InputAdder pManager)
