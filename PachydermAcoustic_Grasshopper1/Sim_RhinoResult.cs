@@ -188,7 +188,7 @@ namespace PachydermGH
                 DA.SetDataList(1, IS);
                 DA.SetDataList(2, RT);
             }
-            else if (I == interface_selection.Pach_Numeric_TimeDomain && Pachyderm_Acoustic.UI.PachTDNumericControl.Instance.FDTD != null && Pachyderm_Acoustic.UI.PachTDNumericControl.Instance.FDTD.Mic != null)
+            else if (I == interface_selection.Pach_Numeric_TimeDomain && Pachyderm_Acoustic.UI.PachTDNumericControl.Instance?.FDTD?.Mic != null)
             {
                 double[][] Rec = Pachyderm_Acoustic.UI.PachTDNumericControl.Instance.FDTD.Mic.Recordings_Current();
                 if (Rec == null || Rec.Length < 1) throw new Exception("Recordings not found. Are you sure you have receivers, and that you have run your FDTD simulation?");

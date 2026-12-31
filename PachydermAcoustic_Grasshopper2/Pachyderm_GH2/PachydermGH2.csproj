@@ -1,5 +1,5 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
-  <Import Project="../../../PachydermAcoustic_Universal/Rhino.props" />
+  <Import Project="../../../PachydermAcoustic_Core/Pachyderm_Acoustic_Universal/Rhino.props" />
  <PropertyGroup><TargetFramework>net7.0</TargetFramework><EnableDynamicLoading>true</EnableDynamicLoading><TargetExt>.rhp</TargetExt><Version>1.0.1</Version><Title>Pachyderm Acoustic Simulation</Title><Company>Open Research in Acoustical Science and Education, Inc.</Company><Description>Repaired GH2 component library</Description><RootNamespace>PachydermGH2</RootNamespace><EnableDefaultEmbeddedResourceItems>false</EnableDefaultEmbeddedResourceItems><NuGetAudit>false</NuGetAudit><CheckEolTargetFramework>false</CheckEolTargetFramework></PropertyGroup>
  <ItemGroup><Compile Remove="tests/**/*.cs" /></ItemGroup>
  <ItemGroup>
@@ -12,7 +12,7 @@
  </ItemGroup>
  <ItemGroup>
    <ProjectReference Include="..\..\..\PachydermAcoustic_Rhinoceros\Pachyderm_Acoustic.csproj" />
-   <ProjectReference Include="..\..\..\PachydermAcoustic_Universal\Pachyderm_Acoustic_Universal\Pachyderm_Acoustic_Universal.csproj" />
+   <ProjectReference Include="..\..\..\PachydermAcoustic_Core\Pachyderm_Acoustic_Universal\Pachyderm_Acoustic_Universal\Pachyderm_Acoustic_Universal.csproj" />
  </ItemGroup>
   <Import Project="../../Grasshopper2.props" />
   <ItemGroup>
