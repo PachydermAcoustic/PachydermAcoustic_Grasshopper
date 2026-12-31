@@ -16,6 +16,8 @@
  </ItemGroup>
   <Import Project="../../Grasshopper2.props" />
   <ItemGroup>
+    <!-- MSBuild searches local None items before the Rhino host reference hint paths. -->
+    <None Remove="lib/Eto.dll;lib/RhinoCommon.dll;lib/Rhino.UI.dll" />
     <Reference Include="Rhino.UI" HintPath="$(RhinoSystemDirectory)/Rhino.UI.dll" Private="false" />
     <PackageReference Include="System.Drawing.Common" Version="7.0.0" ExcludeAssets="runtime" />
   </ItemGroup>
