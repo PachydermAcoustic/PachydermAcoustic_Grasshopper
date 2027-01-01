@@ -54,7 +54,7 @@ namespace PachydermGH
         protected override void AddInputs(InputAdder inputs)
         {
             inputs.AddInteger("Layer Index", "L ID", "The zero-based index of the layer. This is also how layer are identified in scene components.", Access.Item);
-            inputs.AddInteger("Absorption", "ABS", "The absorption coefficient of the material in percent (%). (provide 8 - one for each octave.)", Access.Tree);
+            inputs.AddInteger("Absorption", "ABS", "8 octave-band or 24 third-octave absorption coefficients in percent (%).", Access.Tree);
             inputs.AddInteger("Scattering", "SCT", "The scattering coefficient of the material in percent (%). (provide 8 - one for each octave.)", Access.Tree, Requirement.MayBeMissing);
             inputs.AddInteger("Transmission", "TRN", "The transmission coefficient of the material in percent (%). (provide 8 - one for each octave.)", Access.Tree, Requirement.MayBeMissing);
         }
@@ -106,7 +106,7 @@ namespace PachydermGH
             }
 
             var absorption = ABS.AllItems.ToArray();
-            if (absorption.Length != 8 || SCT.ItemCount != 8 || TRN.ItemCount != 8) throw new ArgumentException("Provide eight values for each material spectrum.");
+            if ((absorption.Length != 8 && absorption.Length != 24) || SCT.ItemCount != 8 || TRN.ItemCount != 8) throw new ArgumentException("Provide 8 or 24 absorption values and eight values each for scattering and transmission.");
             if (absorption.Any(x => x < 0 || x > 100)) throw new ArgumentException("Absorption percentages must be 0–100.");
             for (int i=0; i<absorption.Length;i++) absorption[i] *= 10;
 

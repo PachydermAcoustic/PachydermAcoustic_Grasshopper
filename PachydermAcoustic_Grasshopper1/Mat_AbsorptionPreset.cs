@@ -36,7 +36,7 @@ namespace PachydermGH
         private bool attachmentScheduled;
 
         public Mat_AbsorptionPreset()
-            : base("Absorption Preset", "Abs Lib", "Select octave absorption from the main Pachyderm layer assigner's library.", "Acoustics", "Materials")
+            : base("Absorption Preset", "Abs Lib", "Select octave or third-octave absorption from the main Pachyderm layer assigner's library.", "Acoustics", "Materials")
         {
         }
 
@@ -91,7 +91,7 @@ namespace PachydermGH
 
         protected override void RegisterOutputParams(GH_OutputParamManager pManager)
         {
-            pManager.AddIntegerParameter("Absorption", "ABS", "Eight whole-percent octave absorption coefficients, 63 Hz to 8 kHz. Connect directly to Layer Material Properties ABS.", GH_ParamAccess.list);
+            pManager.AddIntegerParameter("Absorption", "ABS", "8 octave-band or 24 third-octave absorption coefficients in whole percent. Connect directly to Layer Material Properties ABS.", GH_ParamAccess.list);
         }
 
         private void LoadLibrary(bool reload)
@@ -143,8 +143,8 @@ namespace PachydermGH
                 if (index < 0 && (!int.TryParse(selection, NumberStyles.Integer, CultureInfo.InvariantCulture, out index) || index < 0 || index >= names.Length))
                     throw new ArgumentException("Select an existing absorption preset by name or zero-based index.");
                 double[] percent = library.Abs_List[index].Values;
-                if (percent == null || percent.Length != 8 || percent.Any(value => double.IsNaN(value) || double.IsInfinity(value)))
-                    throw new ArgumentException("The selected preset must contain eight finite octave absorption coefficients.");
+                if (percent == null || (percent.Length != 8 && percent.Length != 24) || percent.Any(value => double.IsNaN(value) || double.IsInfinity(value)))
+                    throw new ArgumentException("The selected preset must contain 8 octave-band or 24 third-octave absorption coefficients.");
                 int[] absorption = percent.Select(value => (int)Math.Round(value, MidpointRounding.ToEven)).ToArray();
                 if (absorption.Any(value => value < 0 || value > 100))
                     throw new ArgumentException("The selected preset cannot be represented as absorption percentages from 0 to 100.");
